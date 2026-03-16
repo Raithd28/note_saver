@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Note Saver Application</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Note Saver Application</h1>
+        <a href="/notes/add" class="btn btn-primary">Add New Note</a>
+        <div class="notes-list">
+            <div th:each="note : ${notes}" class="note-card">
+                <h2 th:text="${note.title}">Note Title</h2>
+                <p th:text="${note.content}">Note Content</p>
+                <small>Created: <span th:text="${#temporals.format(note.createdAt, 'yyyy-MM-dd HH:mm')}"></span></small>
+                <div class="actions">
+                    <a th:href="@{/notes/edit/{id}(id=${note.id})}" class="btn btn-secondary">Edit</a>
+                    <a th:href="@{/notes/delete/{id}(id=${note.id})}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this note?')">Delete</a>
+                </div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(notes)}" class="no-notes">
+            <p>No notes found. <a href="/notes/add">Add your first note!</a></p>
+        </div>
+    </div>
+</body>
+</html>
